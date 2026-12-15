@@ -127,6 +127,16 @@ make schedule-api-start   # builds and runs detached on 127.0.0.1:47653
 Then link `scripts/swiftbar/outage.1m.py` into your SwiftBar plugin folder. See
 [docs/schedule-api.md](docs/schedule-api.md) for the endpoint, configuration and setup steps.
 
+Behind a VPN (Cloudflare blocks the site), set `SCHEDULE_URL` to your proxy. The proxy token can come from the
+`PROXY_TOKEN` env var or from the macOS Keychain, so it doesn't have to be a global env var:
+
+```bash
+security add-generic-password -s sso-notifier -a proxy-token -T "" -w   # once; prompts for the token
+SCHEDULE_URL=https://<your-proxy>/shutdowns/ make schedule-api-restart
+```
+
+See [Behind a VPN](docs/schedule-api.md#behind-a-vpn-proxy--keychain) for details.
+
 ## Bot Commands
 
 - `/start` - Show main menu and subscription status
